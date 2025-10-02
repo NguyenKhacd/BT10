@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Đăng nhập</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+        animation: backgroundShift 10s ease-in-out infinite alternate;
+      }
+
+      @keyframes backgroundShift {
+        0% {
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        100% {
+          background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+      }
+
+      .login-container {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 50px 40px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1),
+          0 5px 15px rgba(0, 0, 0, 0.07);
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .login-container:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15),
+          0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        margin-bottom: 35px;
+        color: #2c3e50;
+        font-size: 28px;
+        font-weight: 600;
+        position: relative;
+      }
+
+      h2::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 50px;
+        height: 3px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        border-radius: 2px;
+      }
+
+      .input-group {
+        position: relative;
+        margin: 20px 0;
+      }
+
+      input {
+        width: 100%;
+        padding: 15px 20px;
+        border: 2px solid #e1e8ed;
+        border-radius: 12px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background: rgba(255, 255, 255, 0.9);
+        color: #2c3e50;
+      }
+
+      input::placeholder {
+        color: #95a5a6;
+        font-weight: 400;
+      }
+
+      input:focus {
+        border-color: #667eea;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        background: rgba(255, 255, 255, 1);
+        transform: translateY(-2px);
+      }
+
+      button {
+        width: 100%;
+        padding: 15px;
+        margin-top: 25px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #fff;
+        font-size: 17px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      button:hover::before {
+        left: 100%;
+      }
+
+      button:hover {
+        background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+      }
+
+      button:active {
+        transform: translateY(0);
+      }
+
+      .message {
+        margin-top: 20px;
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        animation: slideIn 0.3s ease;
+      }
+
+      .message:not(.success) {
+        background: rgba(231, 76, 60, 0.1);
+        color: #e74c3c;
+        border-left: 4px solid #e74c3c;
+      }
+
+      .success {
+        background: rgba(39, 174, 96, 0.1);
+        color: #27ae60;
+        border-left: 4px solid #27ae60;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .test-credentials {
+        margin-top: 30px;
+        padding: 20px;
+        background: rgba(52, 73, 94, 0.05);
+        border-radius: 12px;
+        font-size: 14px;
+        color: #7f8c8d;
+        border: 1px dashed rgba(52, 73, 94, 0.2);
+      }
+
+      .test-credentials p {
+        margin: 0 0 10px 0;
+        font-weight: 500;
+      }
+
+      .test-credentials span {
+        font-weight: 700;
+        color: #667eea;
+        background: rgba(102, 126, 234, 0.1);
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-family: 'Courier New', monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <h2>Đăng nhập</h2>
+      <form th:action="@{/login}" method="post">
+        <div class="input-group">
+          <input name="username" placeholder="Tên đăng nhập" required />
+        </div>
+        <div class="input-group">
+          <input
+            name="password"
+            type="password"
+            placeholder="Mật khẩu"
+            required
+          />
+        </div>
+        <button type="submit">Đăng nhập</button>
+
+        <div class="message" th:if="${param.error}">
+          ❌ Sai tài khoản hoặc mật khẩu
+        </div>
+        <div class="message success" th:if="${param.logout}">
+          ✅ Đã đăng xuất thành công
+        </div>
+        <div class="message" th:if="${param.forbidden}">
+          🚫 Không đủ quyền truy cập
+        </div>
+      </form>
+
+      <div class="test-credentials">
+        <p>🧪 Tài khoản thử nghiệm:</p>
+        <p>👤 User: <span>user/123</span> (ROLE_USER)</p>
+        <p>👨‍💼 Admin: <span>admin/123</span> (ROLE_ADMIN)</p>
+      </div>
+    </div>
+  </body>
+</html>
